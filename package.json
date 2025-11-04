@@ -1,0 +1,35 @@
+{
+  "name": "192111",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.1",
+    "@astrojs/tailwind": "^5.1.5",
+    "@iconify-json/fa6-solid": "^1.2.1",
+    "@iconify-json/ic": "^1.2.1",
+    "@iconify-json/iconamoon": "^1.2.1",
+    "@iconify-json/ion": "^1.2.1",
+    "@iconify-json/majesticons": "^1.2.1",
+    "@iconify-json/maki": "^1.2.1",
+    "@iconify-json/material-symbols": "^1.2.8",
+    "@iconify-json/mdi": "^1.2.1",
+    "@iconify-json/mingcute": "^1.2.1",
+    "@iconify-json/octicon": "^1.2.1",
+    "@iconify-json/pepicons-pencil": "^1.2.1",
+    "@iconify-json/pepicons-pop": "^1.2.1",
+    "@iconify-json/stash": "^1.2.1",
+    "@iconify-json/tabler": "^1.2.7",
+    "@iconify-json/typcn": "^1.2.1",
+    "@iconify/react": "^6.0.2",
+    "astro": "^4.16.8",
+    "astro-icon": "^1.1.5",
+    "tailwindcss": "^3.4.14"
+  }
+}

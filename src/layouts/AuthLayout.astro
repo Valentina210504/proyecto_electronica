@@ -1,0 +1,105 @@
+---
+interface Props {
+	title: string;
+}
+const { title = "Etsy" } = Astro.props;
+import { Icon } from 'astro-icon/components'
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Astro description" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='%233B82F6' viewBox='0 0 24 24'><path d='M13 2L3 14h8l-1 8 10-12h-8l1-8z'/></svg>" type="image/svg+xml">
+  		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJ8g359ssASB/tH8L9y12J8jXl8uK6J753rX0x/j7g4k/f+fQ2T2W6d3y+Fw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+
+
+	
+	<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 relative overflow-hidden font-sans">
+    
+    	<!-- Elementos decorativos (opcional) -->
+    	<div class="absolute left-8 bottom-8 opacity-30">
+     	 	<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 48 48" stroke-width="2" stroke="white" class="w-20 h-20 rotate-12">
+        	<path stroke-linecap="round" stroke-linejoin="round" d="M24 4L12 24h9v20l15-24h-9L24 4z" />
+    	 	 </svg>
+    	</div>
+
+		<div class="absolute top-10 right-10 opacity-20">
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 36" fill="none" class="w-24 h-6">
+			<path d="M0 18C12 6 24 30 36 18C48 6 60 30 72 18C84 6 96 30 108 18C120 6 132 30 144 18" stroke="white" stroke-width="3" />
+		</svg>
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 36" fill="none" class="w-24 h-6">
+			<path d="M0 18C12 6 24 30 36 18C48 6 60 30 72 18C84 6 96 30 108 18C120 6 132 30 144 18" stroke="white" stroke-width="3" />
+		</svg>
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 36" fill="none" class="w-24 h-6">
+			<path d="M0 18C12 6 24 30 36 18C48 6 60 30 72 18C84 6 96 30 108 18C120 6 132 30 144 18" stroke="white" stroke-width="3" />
+		</svg>
+		</div>
+
+    <!-- Aquí se renderiza el contenido de cada página -->
+    <slot />
+
+		<!--borde header -->
+		
+		  	<!-- npm install @iconify-json/-->
+				<!-- <Icon name="pepicons-pop:heart-circle-filled" size="29" class="text-black border-3 border-black"/> -->
+
+	<style is:global>
+		@font-face {
+			font-family: "Roboto";
+			src: url("/fonts/Roboto-Light.ttf");
+			font-weight: normal;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: "FacultyGlyphic";
+			src: url("/fonts/FacultyGlyphic-Regular.ttf");
+			font-weight: normal;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: "HostGrotesk";
+			src: url("/fonts/HostGrotesk-Regular.ttf");
+			font-weight: normal;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: "HostGrotesk2";
+			src: url("/fonts/HostGrotesk-SemiBold.ttf");
+			font-weight: normal;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+			font-family: "Lato";
+			src: url("/fonts/Lato-Light.ttf");
+			font-weight: normal;
+			font-style: normal;
+			font-display: swap;
+		}
+		@font-face {
+           font-family: "PlayfairDisplay";
+           src: url("/fonts/PlayfairDisplay-Regular.ttf");
+           font-weight: normal;
+           font-style: normal;
+           font-display: swap;
+           }
+           @font-face {
+           font-family: "Lora";
+           src: url("/fonts/Lora-Regular.ttf");
+           font-weight: normal;
+           font-style: normal;
+           font-display: swap;
+           }
+	</style>
+	</body>
+</html>
+

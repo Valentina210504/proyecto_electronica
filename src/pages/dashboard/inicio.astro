@@ -1,0 +1,148 @@
+---
+// Nombre del archivo: inicio.astro
+import DashboardLayout from '../../layouts/DashboardLayout.astro';
+---
+
+<DashboardLayout title="Monitor de energía - Inicio">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="mb-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-1 dark:text-gray-50">Monitor de energía</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400">Visualiza y controla su consumo de energía</p>
+        </div>
+
+        <div class="flex space-x-2 mb-6">
+            
+            <a href="/dashboard/inicio" class="
+                px-4 py-2 text-sm font-medium rounded-lg transition-colors
+                bg-gray-300 text-gray-800 border-2 border-blue-500
+                dark:bg-gray-700 dark:text-gray-50 dark:border-blue-400
+            ">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                Inicio
+            </a>
+            
+            <a href="/dashboard/medidor" class="
+                px-4 py-2 text-sm font-medium rounded-lg transition-colors
+                bg-gray-100 text-gray-800 border-2 border-transparent
+                dark:bg-gray-800 dark:text-gray-50 dark:border-transparent
+                
+                hover:bg-gray-200 hover:border-blue-500
+                dark:hover:bg-gray-700 dark:hover:border-blue-400
+            ">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 inline-block mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                Medidores
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-blue-300 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="text-sm text-gray-600 dark:text-gray-400">Hoy</span>
+                    <div class="bg-blue-50 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <span class="text-2xl font-bold text-gray-800 dark:text-gray-50">24.5 kWh</span>
+                </div>
+                <div class="flex items-center text-sm">
+                    <span class="text-green-600 font-medium">+12.5%</span>
+                    <span class="text-gray-500 ml-2 dark:text-gray-400">Con respecto ayer</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-blue-300 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="text-sm text-gray-600 dark:text-gray-400">Esta semana</span>
+                    <div class="bg-green-50 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <span class="text-2xl font-bold text-gray-800 dark:text-gray-50">156.8 kWh</span>
+                </div>
+                <div class="flex items-center text-sm">
+                    <span class="text-red-600 font-medium">-8.2%</span>
+                    <span class="text-gray-500 ml-2 dark:text-gray-400">Con respecto la sem. pasada</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-blue-300 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="text-sm text-gray-600 dark:text-gray-400">Este mes</span>
+                    <div class="bg-cyan-50 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <span class="text-2xl font-bold text-gray-800 dark:text-gray-50">642.3 kWh</span>
+                </div>
+                <div class="flex items-center text-sm">
+                    <span class="text-green-600 font-medium">+6.7%</span>
+                    <span class="text-gray-500 ml-2 dark:text-gray-400">Con respecto el mes pasado</span>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-blue-300 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-start justify-between mb-3">
+                    <span class="text-sm text-gray-600 dark:text-gray-400">Este año</span>
+                    <div class="bg-purple-50 p-2 rounded-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="mb-2">
+                    <span class="text-2xl font-bold text-gray-800 dark:text-gray-50">7,184 kWh</span>
+                </div>
+                <div class="flex items-center text-sm">
+                    <span class="text-green-600 font-medium">+3.2%</span>
+                    <span class="text-gray-500 ml-2 dark:text-gray-400">Con respecto el año pasado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 mb-6 dark:bg-gray-800 dark:border-gray-700">
+            <div class="flex items-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                </svg>
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-50">Consumo diario</h3>
+            </div>
+            <div class="h-64 bg-gray-50 rounded-lg dark:bg-gray-900"></div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-50">Consumo semanal</h3>
+                </div>
+                <div class="h-64 bg-gray-50 rounded-lg dark:bg-gray-900"></div>
+            </div>
+
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-cyan-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                    </svg>
+                    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-50">Consumo mensual</h3>
+                </div>
+                <div class="h-64 bg-gray-50 rounded-lg dark:bg-gray-900"></div>
+            </div>
+        </div>
+    </div>
+</DashboardLayout>

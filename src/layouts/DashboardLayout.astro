@@ -1,0 +1,101 @@
+---
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es" class="transition-colors duration-300"> <head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    		<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='%233B82F6' viewBox='0 0 24 24'><path d='M13 2L3 14h8l-1 8 10-12h-8l1-8z'/></svg>" type="image/svg+xml">
+    <title>{title}</title>
+    </head>
+<body class="min-h-screen"> 
+    
+    <header class="bg-white shadow-sm border-b border-gray-200 transition-colors duration-300 dark:bg-gray-800 dark:border-gray-700">
+        <div class="flex items-center justify-between px-6 py-3">
+            <div class="flex items-center space-x-2">
+                <div class="bg-blue-500 p-2 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h1 class="text-base font-medium text-gray-800 dark:text-gray-50">Monitor de energía</h1>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-1 bg-gray-100 rounded-full p-1 dark:bg-gray-700">
+                    <button id="light-mode-btn" class="w-7 h-7 rounded-full flex items-center justify-center transition-colors
+                        bg-white shadow-sm dark:bg-transparent dark:shadow-none
+                        data-[active=true]:bg-white data-[active=true]:shadow-sm data-[active=true]:dark:bg-gray-600 data-[active=true]:dark:shadow-md"
+                        data-active="true"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </button>
+                    <button id="dark-mode-btn" class="w-7 h-7 rounded-full flex items-center justify-center transition-colors
+                        bg-transparent shadow-none
+                        data-[active=true]:bg-white data-[active=true]:shadow-sm data-[active=true]:dark:bg-gray-600 data-[active=true]:dark:shadow-md"
+                        data-active="false"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <button class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors relative dark:bg-gray-700/50 dark:hover:bg-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700 dark:text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                        </svg>
+                    </button>
+                    <span class="absolute top-0 right-0 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">3</span>
+                </div>
+
+                <div class="flex items-center space-x-2">
+                    <div class="bg-blue-500 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium">A</div>
+                    <span class="text-sm font-medium text-gray-700 dark:text-gray-300">asd</span>
+                </div>
+            </div>
+        </div>
+    </header>
+     <!-- inicio y medidor  -->
+
+     <!-- fin de inicio y medidor -->
+
+    <main class="bg-gray-50 min-h-screen p-6 transition-colors duration-300 dark:bg-gray-900">
+        <slot />
+    </main>
+
+    <script>
+        const lightBtn = document.getElementById('light-mode-btn');
+        const darkBtn = document.getElementById('dark-mode-btn');
+
+        const applyTheme = (theme) => {
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                lightBtn?.setAttribute('data-active', 'false');
+                darkBtn?.setAttribute('data-active', 'true');
+            } else {
+                document.documentElement.classList.remove('dark');
+                lightBtn?.setAttribute('data-active', 'true');
+                darkBtn?.setAttribute('data-active', 'false');
+            }
+            localStorage.setItem('theme', theme);
+        };
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        applyTheme(savedTheme);
+
+
+        lightBtn?.addEventListener('click', () => {
+            applyTheme('light');
+        });
+
+        darkBtn?.addEventListener('click', () => {
+            applyTheme('dark');
+        });
+    </script>
+</body>
+</html>

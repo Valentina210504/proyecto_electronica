@@ -1,0 +1,64 @@
+---
+import Layout from "../../../layouts/AuthLayout.astro";
+---
+
+<Layout title="Reestablecer contraseña">
+  <section class="relative bg-white shadow-xl rounded-2xl p-8 w-[90%] max-w-md z-10">
+    <!-- Encabezado -->
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center space-x-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m0-8v2m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h1 class="text-lg font-semibold text-gray-800">Reestablecer contraseña</h1>
+      </div>
+
+      <a href="/auth/login" class="text-gray-400 hover:text-gray-600 text-sm transition">✕</a>
+    </div>
+
+    <!-- Progreso -->
+    <p class="text-sm text-gray-600 mb-2">Paso 1 de 2</p>
+    <div class="h-1 bg-gray-200 rounded-full mb-6">
+      <div class="h-1 bg-blue-600 rounded-full w-1/2"></div>
+    </div>
+
+    <div class="flex justify-center mb-6">
+    <div class="bg-blue-100 p-4 rounded-full">
+        <svg 
+        xmlns="http://www.w3.org/2000/svg" 
+        viewBox="0 0 512 512" 
+        class="h-8 w-8 text-blue-600" 
+        fill="currentColor"> 
+        <path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/>
+        </svg>
+    </div>
+    </div>
+    <!-- Formulario -->
+    <form class="space-y-4">
+      <div>
+        <label for="email" class="text-sm font-medium text-gray-700">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Ingrese su correo"
+          class="w-full mt-1 border border-gray-300 p-2 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        />
+      </div>
+
+      <p class="text-gray-500 text-sm">Enviaremos un código de verificación</p>
+
+      <!-- Botones -->
+      <div class="flex justify-end gap-2 pt-4">
+        <a href="/auth/login" class="px-4 py-2 border border-gray-300 rounded-md text-gray-600 hover:bg-gray-100 transition">
+          Cancelar
+        </a>
+        <a
+          href="/auth/recover/step2"
+          class="px-4 py-2 bg-blue-600 text-white rounded-md hover:opacity-90 transition"
+        >
+          Enviar
+        </a>
+      </div>
+    </form>
+  </section>
+</Layout>
